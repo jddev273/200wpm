@@ -1,6 +1,10 @@
+<div align="center">
+
 # 200 WPM
 
-**Live App:** [200wpm.com](https://200wpm.com)
+**Fast, zero-signup typing speed tests, frosted-glass touch typing, adaptive drills, and a pseudo-3D kart racer—built with zero runtime dependencies.**
+
+[**Try Live at 200wpm.com**](https://200wpm.com) · [**Play Type Rivals**](https://200wpm.com/rivals/) · [**Watch Demo on YouTube**](https://www.youtube.com/watch?v=nb2GzS_U4_o) · [**Architecture**](docs/ARCHITECTURE.md)
 
 [![CI](https://github.com/jddev273/200wpm/actions/workflows/ci.yml/badge.svg)](https://github.com/jddev273/200wpm/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-233d2d.svg)](LICENSE)
@@ -8,7 +12,9 @@
 [![Vite](https://img.shields.io/badge/bundled%20with-Vite%207-646cff.svg)](vite.config.js)
 [![Zero Runtime Deps](https://img.shields.io/badge/runtime%20deps-0-233d2d.svg)](package.json)
 
-A local-first, zero-signup typing speed test, guided touch-typing trainer, adaptive practice engine, and kart typing game built with vanilla ES modules, native Web APIs, and Vite (zero third-party runtime JS dependencies).
+</div>
+
+---
 
 ## Feature Tour
 
@@ -20,43 +26,58 @@ A local-first, zero-signup typing speed test, guided touch-typing trainer, adapt
 | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | ![TypeScript code typing test in Night mode](docs/code-night-mode.png) | ![Type Rivals racing down Sunbreak Coast with Boost active](docs/type-rivals-race.png) |
 
+<details>
+<summary>More views: Typing Test front door &amp; Adaptive Performance Coach</summary>
+
 | Typing Test Front Door (`/`)                           | Adaptive Performance Coach (`/performance/`)                                     |
 | ------------------------------------------------------ | -------------------------------------------------------------------------------- |
 | ![200 WPM typing test interface](docs/typing-test.png) | ![Adaptive performance plan and live typing console](docs/performance-coach.png) |
 
-### Gameplay Video
+</details>
 
-<!-- YOUTUBE_VIDEO_LINK: replace the URL below once uploaded -->
+### Watch the Gameplay Demo (YouTube)
 
-[![Watch 200 WPM & Type Rivals Gameplay Demo](docs/gameplay-thumbnail.png)](https://200wpm.com/rivals/)
+[![Watch 200 WPM & Type Rivals Gameplay Demo on YouTube](docs/gameplay-thumbnail.png)](https://www.youtube.com/watch?v=nb2GzS_U4_o)
+
+_Click to watch the 1080p demo on YouTube — live test + heatmap (`0:00`), Foundations glass hands (`0:09`), TypeScript Night mode (`0:15`), and Type Rivals boost racing (`0:20`)._
 
 ---
 
-## Features
+## Why 200 WPM?
 
-- **Typing Tests (`/`)** — Timed (`15s`, `30s`, `60s`, `120s`, custom), Words, Quotes (1,892 public-domain excerpts + searchable quote browser), Code (`JavaScript`, `TypeScript`, `Python`, `Rust`, `Go`, `C++`, `SQL`, `HTML`), Numbers, Custom, and Zen modes across 6 languages, with `Stop`, `Expert`, and `Master` error rules.
+- **Zero accounts, zero server lag:** Instant start with local browser persistence, SHA-256 checksummed JSON backup/restore, and **Monkeytype** / **TypeRacer** history imports.
+- **Honest speed measurement:** Practice drills and assessment passages come from strictly disjoint corpora (`1,536 + 1,536` compositional sentences + `1,892` Project Gutenberg excerpts), so memorizing drills never inflates your benchmark WPM.
+- **No heavy runtime frameworks:** Pure vanilla ES modules + native Web APIs (`Canvas 2D`, `Web Audio`, `SubtleCrypto`, `ResizeObserver`) — `~63 KB` gzipped main bundle, `~39 KB` gzipped game bundle.
+
+---
+
+## Core Modules & Modes
+
+- **Typing Tests (`/`)** — Timed (`15s`, `30s`, `60s`, `120s`, custom), Words, Quotes (searchable 1,892-passage library), Code (`JavaScript`, `TypeScript`, `Python`, `Rust`, `Go`, `C++`, `SQL`, `HTML`), Numbers, Custom, and Zen modes across 6 languages, with `Stop`, `Expert`, and `Master` error rules.
 - **Daily Test (`/daily/`)** — Deterministic UTC-pinned 60-second daily passage with local streak tracking and shareable challenge URLs.
 - **Foundations (`/foundations/`)** — 11-lesson touch-typing curriculum for **QWERTY**, **Colemak**, and **Dvorak** (with optional in-browser QWERTY key emulation) and a toggleable translucent **HTML5 Canvas hand guide**.
-- **Performance (`/performance/`)** — Adaptive typing coach with disjoint practice vs. assessment corpora (1,536 practice + 1,536 assessment sentences), bigram/trigram/capitalization weakness ranking, targeted interventions (precision, chunking, rhythm), and delayed retention reviews (1, 3, 7, 14, and 30 days).
-- **Type Rivals (`/rivals/`, source in `keyshift/`)** — Kart typing game featuring 49 progressive AI rivals (`12` to `200 WPM`), 4 circuit themes, sector split telemetry, Pit Drills, Daily Heat, and shareable URL-hash ghost duels.
-- **Progress & Backups (`/progress/`)** — Local browser persistence with SHA-256 checksummed JSON export/import and history importers for **Monkeytype** (CSV/JSON) and **TypeRacer** (CSV/JSON).
+- **Performance (`/performance/`)** — Adaptive typing coach with bigram/trigram/capitalization weakness ranking, targeted interventions (`precision`, `chunking`, `rhythm`), and delayed retention reviews (`1`, `3`, `7`, `14`, and `30` days).
+- **Type Rivals (`/rivals/`, source in `keyshift/`)** — Arcade kart typing game with 49 progressive AI rivals (`12`–`200 WPM`), 4 circuits, sector split coaching, Pit Drills, Daily Heat, and shareable URL-hash ghost duels.
+- **Progress & Portability (`/progress/`)** — Unified speed history, personal records, backup export/restore, and external CSV/JSON imports.
 
 ---
 
-## Architecture & Engineering Highlights
+## Engineering Highlights
 
-- **Exact Deadline & Keystroke Telemetry (`src/test-lab-engine.js`, `src/performance/engine.js`)** — Uses monotonic `performance.now()` timestamps, clamps timed tests at the exact deadline even when `setInterval` ticks arrive late, separates error-recovery intervals from clean transition medians, and isolates assessment pools from practice drills.
-- **Stationary DOM Passage Rendering (`src/test-passage-flow.js`)** — Reuses pre-rendered character `<span>` nodes and scrolls smoothly via `ResizeObserver` + `MutationObserver` line tracking without re-creating DOM trees mid-typing.
-- **On-Demand Canvas Hand & Keyboard Guide (`src/keyboard3d.js`)** — Lazy-loads a custom HTML5 Canvas 2D keyboard and translucent animated hand overlay with synthesized Web Audio feedback and opposite-hand `Shift` cues.
-- **Client-Side Canvas Scorecards (`src/share-card.js`)** — Generates crisp, shareable PNG trophy cards (`Copy card`, `Save PNG`, Web Share / X) entirely on an HTML5 `<canvas>` with zero server rendering.
-- **Type Rivals Racecraft & Ghost Serialization (`keyshift/`)** — Models smooth rival velocity curves (`keyshift/tour.js`), splits runs on word boundaries (`keyshift/racecraft.js`), and serializes bounded monotonic race replays into `#ghost=` / `#duel=` URL fragments (`keyshift/competition.js`).
-- **Static Multi-Route SEO Pre-Rendering (`scripts/finalize-static.mjs`)** — Post-build pipeline that generates 44 crawlable static HTML routes, 3 legacy redirects, per-route JSON-LD schemas, hashed asset cache-busting, `sitemap.xml`, `_headers`, and `_redirects` for zero-backend static hosting.
+> Deep dive into module boundaries, state schemas, and route generation: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+
+- **Exact Deadline & Keystroke Telemetry (`src/test-lab-engine.js`, `src/performance/engine.js`)** — Uses monotonic `performance.now()` timestamps, clamps timed tests at the exact deadline even when `setInterval` ticks arrive late, separates error-recovery pauses from clean transition medians (`lowerMedian`), and isolates assessment pools from practice drills.
+- **Stationary DOM Passage Rendering (`src/test-passage-flow.js`)** — Reuses pre-rendered character `<span>` nodes and scrolls smoothly via `ResizeObserver` + `MutationObserver` line tracking without rebuilding DOM trees mid-typing.
+- **Offscreen-Composited Canvas Glass Hands (`src/keyboard3d.js`, `src/keyboard-palette.js`)** — Draws unified translucent hands on an offscreen layer and carves interior knuckle strokes with `destination-out` compositing for crisp, seam-free overlays over live keycaps, paired with synthesized Web Audio key clicks and opposite-hand `Shift` cues.
+- **Pole Position / OutRun Pseudo-3D Road Renderer (`keyshift/scene.js`, `keyshift/kart-art.js`)** — Projects sine-wave track curves via `1 / z` perspective division, two-tier depth slicing, painter's-algorithm sorted 3D barriers/foliage/karts, and 2× cached two-piece kart sprites that lean into corners.
+- **Client-Side Canvas PNG Scorecards (`src/share-card.js`)** — Generates shareable PNG scorecards (`Copy card`, `Save PNG`, Web Share / X) directly on an HTML5 `<canvas>` with zero server round-trips.
+- **Static Multi-Route SEO Pre-Rendering (`scripts/finalize-static.mjs`)** — Post-build pipeline emitting 44 static HTML routes, 3 legacy redirects, per-route JSON-LD schemas, content-hashed asset busting, `sitemap.xml`, `_headers`, and `_redirects`.
 
 ---
 
 ## Quick Start
 
-Requires **Node.js `>= 20.19.0`**. [`.nvmrc`](.nvmrc) pins Node 22 for local development; CI verifies both Node 20 and Node 22.
+Requires **Node.js `>= 20.19.0`** (see [`.nvmrc`](.nvmrc)).
 
 ```bash
 git clone https://github.com/jddev273/200wpm.git
@@ -65,7 +86,7 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite (no database, API keys, or environment variables required).
+Open the local URL printed by Vite—no database, API keys, or environment variables required.
 
 ### Scripts
 
@@ -111,7 +132,7 @@ All environment variables are optional and documented in [`.env.example`](.env.e
 ├── scripts/
 │   └── finalize-static.mjs     # Post-build static HTML pre-renderer & sitemap/headers generator
 ├── test/                       # Node test runner suite (unit, JSDOM UI, built-route checks)
-└── docs/                       # Screenshots, gameplay GIF, ARCHITECTURE.md & social preview
+└── docs/                       # Screenshots, YouTube thumbnail, ARCHITECTURE.md & social preview
 ```
 
 ---
