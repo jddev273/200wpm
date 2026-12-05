@@ -10,26 +10,25 @@
 
 A local-first, zero-signup typing speed test, guided touch-typing trainer, adaptive practice engine, and kart typing game built with vanilla ES modules, native Web APIs, and Vite (zero third-party runtime JS dependencies).
 
-![200 WPM live results, per-second WPM chart, and keystroke timing heatmap](docs/results-heatmap.png)
+## Feature Tour
 
-![Type Rivals gameplay: typing drives the kart while live WPM and accuracy telemetry update](docs/type-rivals-demo.gif)
+| Typing Tests & Keystroke Heatmap (`/`)                                                                | Foundations — Frosted-Glass Hands (`/foundations/`)                                          |
+| ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| ![200 WPM live results, per-second WPM chart, and keystroke timing heatmap](docs/results-heatmap.png) | ![Foundations touch typing with translucent frosted-glass hands](docs/foundations-hands.png) |
 
-<details>
-<summary>Feature tour: Foundations Glass Hands, Code Mode (Night), Performance Coach &amp; Type Rivals</summary>
+| Code Mode in Night Theme (`/typing-test/code/typescript/`)             | Type Rivals — Mid-Race Boost (`/rivals/`)                                              |
+| ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| ![TypeScript code typing test in Night mode](docs/code-night-mode.png) | ![Type Rivals racing down Sunbreak Coast with Boost active](docs/type-rivals-race.png) |
 
-| Foundations — Translucent Glass Hands (`/foundations/`)                          | Code Mode in Night Theme (`/typing-test/code/typescript/`)             |
-| -------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| ![Foundations touch typing with frosted-glass hands](docs/foundations-hands.png) | ![TypeScript code typing test in Night mode](docs/code-night-mode.png) |
+| Typing Test Front Door (`/`)                           | Adaptive Performance Coach (`/performance/`)                                     |
+| ------------------------------------------------------ | -------------------------------------------------------------------------------- |
+| ![200 WPM typing test interface](docs/typing-test.png) | ![Adaptive performance plan and live typing console](docs/performance-coach.png) |
 
-| Adaptive Performance Coach (`/performance/`)                                     | Type Rivals — Mid-Race Boost (`/rivals/`)                                              |
-| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| ![Adaptive performance plan and live typing console](docs/performance-coach.png) | ![Type Rivals racing down Sunbreak Coast with Boost active](docs/type-rivals-race.png) |
+### Gameplay Video
 
-| Typing Test Front Door (`/`)                           | Type Rivals Starting Grid (`/rivals/`)             |
-| ------------------------------------------------------ | -------------------------------------------------- |
-| ![200 WPM typing test interface](docs/typing-test.png) | ![Type Rivals starting grid](docs/type-rivals.png) |
+<!-- YOUTUBE_VIDEO_LINK: replace the URL below once uploaded -->
 
-</details>
+[![Watch 200 WPM & Type Rivals Gameplay Demo](docs/gameplay-thumbnail.png)](https://200wpm.com/rivals/)
 
 ---
 
