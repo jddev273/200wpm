@@ -1,0 +1,112 @@
+#progress-track [hidden] {
+  display: none !important;
+}
+.progress-heading h1 {
+  margin: 14px 0 5px;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+}
+.progress-heading p,
+.progress-panel p {
+  color: #52664b;
+}
+.progress-totals,
+#progress-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.progress-totals > div,
+#progress-stats > div {
+  display: grid;
+  gap: 3px;
+  padding: 12px;
+  background: #edf1e7;
+  border: 1px solid #dce4d5;
+  border-radius: 9px;
+}
+.progress-totals strong,
+#progress-stats dd {
+  font-size: clamp(1.05rem, 3vw, 1.6rem);
+  font-weight: 700;
+  margin: 0;
+}
+.progress-totals span,
+#progress-stats dt {
+  font-size: 0.83rem;
+  color: #52664b;
+}
+.progress-panel {
+  border: 1px solid #dce4d5;
+  background: #fffef9;
+  border-radius: 12px;
+  margin: 14px 0;
+  padding: 16px;
+}
+.progress-panel h2 {
+  margin: 0;
+  font-size: 1.22rem;
+}
+.progress-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  justify-content: space-between;
+}
+.progress-controls label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  font-size: 0.86rem;
+}
+.progress-panel button,
+.progress-panel select {
+  border: 1px solid #c7d4bc;
+  background: #edf1e7;
+  color: #263e23;
+  border-radius: 7px;
+  padding: 7px 9px;
+  font: inherit;
+  max-width: min(100%, 420px);
+}
+.progress-panel button {
+  cursor: pointer;
+}
+.progress-controls input {
+  max-width: 100%;
+}
+#progress-chart {
+  display: block;
+  width: 100%;
+  max-height: 160px;
+  background: #f4f6ee;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+#progress-chart polyline {
+  fill: none;
+  stroke: #557a3f;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+#progress-chart circle {
+  fill: #557a3f;
+}
+.progress-panel summary {
+  cursor: pointer;
+}
+.progress-scroll {
+  overflow: auto;
+}
+.progress-panel table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+.progress-panel td,
+.progress-panel th {
+  text-align: left;
+  padding: 7px;
+  border-bottom: 1px solid #dce4d5;
+  white-space: nowrap;
+}

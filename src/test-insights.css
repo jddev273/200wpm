@@ -1,0 +1,117 @@
+#lab-result .lab-coach {
+  margin-block: 12px;
+  border: 1px solid var(--lab-line);
+  padding: 12px 14px;
+}
+#lab-result .lab-coach p {
+  font-weight: 650;
+}
+#test-lab #lab-result #lab-train {
+  color: var(--lab-face);
+  background: var(--lab-ink);
+  border-color: var(--lab-ink);
+  min-height: 40px;
+}
+.test-insights {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-block: 10px;
+}
+.test-character-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin: 0;
+}
+.test-character-metrics dt {
+  font-size: 0.78rem;
+  color: var(--lab-muted);
+}
+.test-character-metrics dd {
+  font:
+    700 1rem 'DM Sans',
+    system-ui,
+    sans-serif;
+  margin: 2px 0;
+}
+.test-benchmark-panel {
+  margin-block: 12px;
+}
+.test-benchmark-panel > h2 {
+  margin: 0 0 6px;
+}
+.test-benchmark-panel > p {
+  margin: 0 0 12px;
+}
+.test-benchmark-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.test-benchmark-grid a {
+  display: grid;
+  gap: 4px;
+  padding: 10px;
+  border: 1px solid #a6bba7;
+  border-radius: 8px;
+  background: #f6f8f0;
+  color: #263e2c;
+  text-decoration: none;
+}
+.test-benchmark-grid a:hover {
+  border-color: #47654d;
+}
+.test-benchmark-grid a:focus-visible {
+  outline: 2px solid #335d44;
+  outline-offset: 2px;
+}
+.test-benchmark-grid a span {
+  font-size: 0.82rem;
+}
+.test-benchmark-grid a strong {
+  font-variant-numeric: tabular-nums;
+  font-size: 1rem;
+}
+@media (max-width: 550px) {
+  .test-benchmark-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.test-insight-actions {
+  display: flex;
+  gap: 7px 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.test-score-card[data-highlight='true'] {
+  background: #233d2d;
+  color: #fffef9;
+  border-color: #233d2d;
+}
+.test-score-card[data-highlight='true']:hover {
+  background: #182d20;
+  border-color: #182d20;
+}
+html[data-site-theme='night'] .test-score-card[data-highlight='true'] {
+  background: #d7f1dc;
+  color: #102117;
+  border-color: #d7f1dc;
+}
+#lab-result-title[data-pb='true'] {
+  color: #8a5600;
+}
+html[data-site-theme='night'] #lab-result-title[data-pb='true'] {
+  color: #ffd783;
+}
+.test-share-status {
+  font-size: 0.82rem;
+  color: var(--lab-muted);
+}
+.test-benchmark-panel .test-milestone {
+  margin: 11px 0 0;
+  color: #3e5944;
+  font-size: 0.87rem;
+}

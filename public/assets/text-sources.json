@@ -1,0 +1,23 @@
+{
+  "original": "Original compositional text families written for 200 WPM; practice and assessment predicates are separated.",
+  "literature": [
+    {
+      "title": "Alice\u2019s Adventures in Wonderland",
+      "author": "Lewis Carroll",
+      "url": "https://www.gutenberg.org/ebooks/11",
+      "sourceSha256": "9a6730d17a67f0a73034ab7df4b86779e67c8e19f6a64e1c5d81d0a697288278"
+    },
+    {
+      "title": "The Adventures of Sherlock Holmes",
+      "author": "Arthur Conan Doyle",
+      "url": "https://www.gutenberg.org/ebooks/1661",
+      "sourceSha256": "51bf912e17919195e50cfa25458a6660ef35e00a5f44598b221196285c2220a5"
+    },
+    {
+      "title": "Pride and Prejudice",
+      "author": "Jane Austen",
+      "url": "https://www.gutenberg.org/ebooks/1342",
+      "sourceSha256": "7c13190c04773de0a919e38450ecaac1673fbd572a60bad784ff8421acdfec18"
+    }
+  ]
+}

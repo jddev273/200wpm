@@ -1,0 +1,174 @@
+.prompt-preferences {
+  width: min(470px, calc(100% - 24px));
+  border: 1px solid #cbd7c1;
+  border-radius: 12px;
+  padding: 18px;
+  background: #fffef9;
+  color: #25372b;
+  color-scheme: light;
+  font:
+    15px/1.45 system-ui,
+    sans-serif;
+}
+.prompt-preferences::backdrop {
+  background: #141c1bb3;
+}
+.prompt-preferences form,
+.preference-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.prompt-preferences h2 {
+  margin: 0;
+  font-size: 1.22rem;
+}
+.prompt-preferences p {
+  margin: 8px 0 12px;
+}
+.preference-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.preference-fields label {
+  display: grid;
+  gap: 4px;
+}
+.prompt-preferences button,
+.prompt-preferences select {
+  padding: 6px 8px;
+  border: 1px solid #ccd8c5;
+  border-radius: 6px;
+  background: #eff3eb;
+  color: #25372b;
+  font: inherit;
+  width: auto;
+  max-width: 100%;
+}
+.prompt-preferences button {
+  cursor: pointer;
+}
+.prompt-preferences .preference-status {
+  min-height: 1.45em;
+  margin: 8px 0 0;
+}
+html[data-prompt-theme='paper'] {
+  --prompt-face: #fdfbf2;
+  --prompt-ink: #3c5042;
+  --prompt-correct: #172a20;
+  --prompt-bad: #982631;
+  --prompt-hot: #667b3a;
+}
+html[data-prompt-theme='night'] {
+  --prompt-face: #192522;
+  --prompt-ink: #bccbc0;
+  --prompt-correct: #f2f9ec;
+  --prompt-bad: #ff9f93;
+  --prompt-hot: #cde693;
+}
+html[data-prompt-theme='contrast'] {
+  --prompt-face: #111;
+  --prompt-ink: #fff;
+  --prompt-correct: #b9f2e4;
+  --prompt-bad: #ff9387;
+  --prompt-hot: #ffe367;
+}
+html[data-prompt-theme]
+  :is(#lab-prompt, #lab-input, #daily-prompt, #text-display, #perf-text, #prompt) {
+  background: var(--prompt-face);
+  color: var(--prompt-ink);
+}
+html[data-prompt-theme]
+  :is(#lab-prompt, #daily-prompt, #text-display, #perf-text, #prompt)
+  :is(.lab-hit, .correct, .right, .ok) {
+  color: var(--prompt-correct);
+}
+html[data-prompt-theme]
+  :is(#lab-prompt, #daily-prompt, #text-display, #perf-text, #prompt)
+  :is(.lab-error, .wrong, .error) {
+  background: color-mix(in srgb, var(--prompt-bad) 16%, var(--prompt-face));
+  color: var(--prompt-bad);
+  text-decoration: underline;
+}
+html[data-prompt-theme]
+  :is(#lab-prompt, #daily-prompt, #text-display, #perf-text, #prompt)
+  .preview {
+  color: var(--prompt-ink);
+  opacity: 0.67;
+}
+html[data-prompt-font] :is(#lab-prompt, #daily-prompt, #text-display, #perf-text, #prompt) {
+  font-size: var(--prompt-font);
+}
+html #lab-prompt {
+  font-size: var(--prompt-font, var(--lab-font));
+}
+html #lab-prompt {
+  height: calc(var(--prompt-font, var(--lab-font)) * 4.74);
+}
+html[data-prompt-caret]
+  :is(#lab-prompt, #daily-prompt, #text-display, #perf-text, #prompt)
+  :is(.lab-caret, .current, .cursor):not(.error) {
+  --caret-ink: var(--prompt-hot, #8cad65);
+  border-color: transparent;
+  box-shadow: none;
+  background: transparent;
+  animation: none;
+}
+html[data-prompt-caret='line']
+  :is(#lab-prompt, #daily-prompt, #text-display, #perf-text, #prompt)
+  :is(.lab-caret, .current, .cursor):not(.error) {
+  box-shadow: inset 2px 0 var(--caret-ink);
+}
+html[data-prompt-caret='underline']
+  :is(#lab-prompt, #daily-prompt, #text-display, #perf-text, #prompt)
+  :is(.lab-caret, .current, .cursor):not(.error) {
+  box-shadow: inset 0 -3px var(--caret-ink);
+}
+html[data-prompt-caret='block']
+  :is(#lab-prompt, #daily-prompt, #text-display, #perf-text, #prompt)
+  :is(.lab-caret, .current, .cursor):not(.error) {
+  background: var(--caret-ink);
+  color: #142523;
+}
+
+.typing-focus-cue {
+  display: flex;
+  min-height: 38px;
+  align-items: center;
+  padding: 3px 9px;
+  font:
+    600 0.82rem/1.35 system-ui,
+    sans-serif;
+  color: #4f6950;
+}
+.typing-focus-cue button {
+  font: inherit;
+  padding: 5px 9px;
+  border: 1px solid #77936c;
+  border-radius: 6px;
+  color: #244527;
+  background: #edf5e7;
+  cursor: pointer;
+}
+.typing-focus-cue .typing-active {
+  display: none;
+}
+:is(#lab-type, #daily-passage, #typing-area, #perf-passage):has(:disabled) + .typing-focus-cue {
+  display: none;
+}
+html:not(.typing-window-blurred)
+  :is(#lab-type, #daily-passage, #typing-area, #perf-passage):focus-within
+  + .typing-focus-cue
+  button {
+  display: none;
+}
+html:not(.typing-window-blurred)
+  :is(#lab-type, #daily-passage, #typing-area, #perf-passage):focus-within
+  + .typing-focus-cue
+  .typing-active {
+  display: inline;
+}

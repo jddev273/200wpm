@@ -1,0 +1,45 @@
+@font-face{font-family:'200WPM Plex';src:url('/keyshift/assets/plex-400.woff2') format('woff2');font-display:swap;font-weight:400 700}
+.typing-style-open{display:inline-flex;align-items:center;justify-content:center;height:36px;min-height:36px;border:1px solid var(--site-line,#c9d6bd);border-radius:8px;padding:0 11px;background:var(--site-surface,#fffef9);color:var(--site-ink,#253b2b);font:600 .82rem/1 'DM Sans',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.typing-style-dialog{max-width:min(440px,calc(100% - 24px));width:440px;max-height:calc(100dvh - 24px);overflow:auto;padding:16px;border:1px solid var(--site-line,#889c8b);border-radius:12px;background:var(--site-surface,#fffef9);color:var(--site-ink,#263d2e)}
+.typing-style-dialog::backdrop{background:#0b1514b8}
+.typing-style-header,.typing-style-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.typing-style-header{justify-content:space-between}
+.typing-style-header h2{margin:0}
+.typing-style-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-block:12px}
+.typing-style-fields label,.typing-style-swatches label{display:grid;gap:4px;font-size:.83rem}
+.typing-style-dialog :is(button,select,input){background:var(--site-raised,#f0f4eb);color:inherit;border:1px solid var(--site-line,#aebdad);border-radius:5px;padding:6px;font:inherit;min-height:36px}
+.typing-style-swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border:1px solid var(--site-line,#aebdad);border-radius:6px;margin:0 0 10px;padding:8px}
+.typing-style-dialog p{margin:8px 0 0;font-size:.82rem}
+.typing-style-dialog input[readonly]{width:100%;margin-top:6px}
+html[data-site-page=race] .typing-style-open{background:#1c3242;color:#f6f4eb;border-color:#587382}
+@media(max-width:740px){.typing-style-open{padding-inline:6px}}
+html #test-lab{max-width:var(--typing-width,1040px)}
+html #test-lab :is(#lab-prompt,#lab-input),html :is(#daily-prompt,#text-display,#perf-text,#prompt){font-family:var(--typing-font,'Space Mono',monospace)}
+html[data-site-page=race] #prompt{font-family:var(--typing-font,Plex,monospace)}
+html[data-typing-leading] #test-lab #lab-prompt.lab-flow-passage{line-height:var(--typing-leading);height:calc(var(--lab-font)*var(--typing-leading)*3);min-height:calc(var(--lab-font)*var(--typing-leading)*3)}
+html[data-typing-leading] #test-lab [data-mode=zen] #lab-input{line-height:var(--typing-leading)}
+html[data-typing-palette]{
+ --site-ground:var(--typing-ground);
+ --site-surface:color-mix(in srgb,var(--typing-ground) 95%,var(--typing-ink));
+ --site-raised:color-mix(in srgb,var(--typing-ground) 89%,var(--typing-ink));
+ --site-line:color-mix(in srgb,var(--typing-ground) 68%,var(--typing-ink));
+ --site-ink:var(--typing-ink);--site-muted:color-mix(in srgb,var(--typing-ink) 80%,var(--typing-ground));
+ --site-selected:var(--typing-accent);--site-on-selected:var(--typing-ground);
+}
+html[data-typing-palette][data-site-page=practice],
+html[data-typing-palette][data-site-page=practice] body{background:var(--typing-ground);color:var(--typing-ink)}
+html[data-typing-palette][data-typing-tone=dark]{color-scheme:dark}
+html[data-typing-palette][data-typing-tone=light]{color-scheme:light}
+html[data-typing-palette] #test-lab .lab-body{
+ --lab-face:var(--typing-ground);--lab-ink:var(--typing-ink);
+ --lab-muted:var(--site-muted);--lab-soft:var(--site-raised);
+ --lab-line:var(--site-line);--lab-accent:var(--typing-accent)
+}
+html[data-typing-palette] :is(#lab-prompt,#lab-input,#daily-prompt,#text-display,#perf-text,#prompt){
+ --prompt-face:var(--typing-ground);--prompt-ink:var(--typing-ink);--prompt-correct:var(--typing-ink);--prompt-hot:var(--typing-accent);
+ background:var(--typing-ground);color:var(--typing-ink)
+}
+html[data-typing-palette] #test-lab :is(#lab-prompt,#lab-input){background:var(--typing-ground);color:var(--typing-ink)}
+html[data-typing-palette] :is(main h1,main h2,main h3,.lab-source){color:var(--site-ink)}
+html[data-typing-palette] .flow-caret{background:var(--typing-accent)}
+html[data-typing-palette] :is(#daily-prompt,#perf-text,#text-display,#prompt) :is(.current,.cursor){background:var(--typing-accent);color:var(--typing-ground)}

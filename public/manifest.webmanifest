@@ -1,0 +1,15 @@
+{
+  "name": "200 WPM — Free Typing Speed Test & Practice",
+  "short_name": "200 WPM",
+  "description": "Free typing speed test, daily typing challenge, guided touch typing course, adaptive speed drills, and Type Rivals kart typing game.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f5ef",
+  "theme_color": "#233d2d",
+  "categories": ["education", "games", "productivity"],
+  "icons": [
+    {"src": "/assets/200wpm.svg", "sizes": "any", "type": "image/svg+xml"},
+    {"src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}
+  ]
+}

@@ -1,0 +1,114 @@
+#lab-prompt .flow-glyph[data-code='keyword']:not(.lab-hit, .lab-error) {
+  color: #6546a1;
+  font-weight: 700;
+}
+#lab-prompt .flow-glyph:is([data-code='string'], [data-code='tag']):not(.lab-hit, .lab-error) {
+  color: #186744;
+}
+#lab-prompt .flow-glyph[data-code='number']:not(.lab-hit, .lab-error) {
+  color: #895815;
+}
+#lab-prompt .flow-glyph[data-code='comment']:not(.lab-hit, .lab-error) {
+  color: #516d61;
+  font-style: italic;
+}
+html[data-site-theme='night']:not([data-prompt-theme='paper'], [data-prompt-theme='ocean'])
+  #lab-prompt
+  .flow-glyph[data-code='keyword']:not(.lab-hit, .lab-error),
+.lab-body:is([data-theme='night'], [data-theme='high-contrast'])
+  #lab-prompt
+  .flow-glyph[data-code='keyword']:not(.lab-hit, .lab-error) {
+  color: #d2b6ff;
+}
+html[data-site-theme='night']:not([data-prompt-theme='paper'], [data-prompt-theme='ocean'])
+  #lab-prompt
+  .flow-glyph:is([data-code='string'], [data-code='tag'], [data-code='comment']):not(
+    .lab-hit,
+    .lab-error
+  ),
+.lab-body:is([data-theme='night'], [data-theme='high-contrast'])
+  #lab-prompt
+  .flow-glyph:is([data-code='string'], [data-code='tag'], [data-code='comment']):not(
+    .lab-hit,
+    .lab-error
+  ) {
+  color: #a6dabc;
+}
+html[data-site-theme='night']:not([data-prompt-theme='paper'], [data-prompt-theme='ocean'])
+  #lab-prompt
+  .flow-glyph[data-code='number']:not(.lab-hit, .lab-error),
+.lab-body:is([data-theme='night'], [data-theme='high-contrast'])
+  #lab-prompt
+  .flow-glyph[data-code='number']:not(.lab-hit, .lab-error) {
+  color: #ffd695;
+}
+.lab-restart-preference select {
+  margin-inline-start: 5px;
+}
+.quote-library-trigger:not([hidden]) {
+  display: flex;
+}
+.quote-library {
+  box-sizing: border-box;
+  width: min(720px, calc(100% - 28px));
+  max-height: 85vh;
+  padding: clamp(16px, 4vw, 30px);
+  border: 1px solid currentColor;
+  border-radius: 16px;
+  background: var(--typing-ground, var(--card, #fff));
+  color: var(--typing-ink, var(--ink, #172c24));
+}
+html[data-site-theme='night'] .quote-library {
+  background: var(--typing-ground, #182620);
+  color: var(--typing-ink, #edf6ee);
+}
+.quote-library::backdrop {
+  background: #081612b5;
+}
+.quote-library header,
+.quote-library-filters,
+.quote-library article div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.quote-library header {
+  justify-content: space-between;
+}
+.quote-library h2 {
+  margin: 0;
+}
+.quote-library-filters {
+  margin-block: 16px;
+}
+.quote-library-filters label {
+  max-width: 100%;
+}
+.quote-library-filters :is(select, input[type='search']) {
+  display: block;
+  max-width: 100%;
+  padding: 5px;
+}
+.quote-library article {
+  padding-block: 14px;
+  border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+.quote-library article p {
+  margin-block: 7px;
+  line-height: 1.5;
+}
+.quote-library button {
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  padding: 5px 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.quote-library button[aria-pressed='true'] {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+html[data-typing-palette] #lab-prompt .flow-glyph[data-code]:not(.lab-hit, .lab-error) {
+  color: var(--typing-accent);
+}

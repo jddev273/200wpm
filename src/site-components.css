@@ -1,0 +1,151 @@
+:root {
+  --site-surface: #fffef9;
+  --site-line: #ced9c6;
+  --site-ink: #253b2b;
+  --site-muted: #435b45;
+  --site-selected: #233d2d;
+  --site-on-selected: #fffef9;
+  --site-selected-detail: #e3ecdc;
+  --site-radius: 9px;
+}
+[hidden] {
+  display: none !important;
+}
+.ui-symbols {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.ui-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.13em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+main .track-switch {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0 10px;
+  padding: 0;
+  max-width: none;
+}
+main .track-switch > :is(button, a) {
+  display: flex;
+  min-width: 0;
+  min-height: 50px;
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 10px;
+  border: 1px solid var(--site-line);
+  border-radius: var(--site-radius);
+  background: var(--site-surface);
+  text-align: left;
+  text-decoration: none;
+  font: inherit;
+  color: var(--site-ink);
+  white-space: normal;
+  cursor: pointer;
+}
+main .track-switch strong {
+  font-size: 0.91rem;
+  line-height: 1.18;
+  font-weight: 700;
+  color: inherit;
+}
+main .track-switch small {
+  display: block;
+  margin: 0;
+  color: var(--site-muted);
+  font: inherit;
+  font-size: 0.73rem;
+  line-height: 1.24;
+  overflow-wrap: normal;
+}
+main .track-switch > .keyshift-link {
+  background: #eaf1e3;
+  border-color: #a6b99b;
+}
+main .track-switch > .keyshift-link:hover,
+main .track-switch > :is(button, a):hover {
+  border-color: #6d8c64;
+}
+main .track-switch > :is(button, a)[aria-pressed='true'],
+main .track-switch > :is(button, a).active {
+  background: var(--site-selected);
+  border-color: var(--site-selected);
+  color: var(--site-on-selected);
+}
+main .track-switch > :is(button, a)[aria-pressed='true'] small,
+main .track-switch > :is(button, a).active small {
+  color: var(--site-selected-detail);
+}
+main .track-switch > :focus-visible,
+.ui-restart:focus-visible,
+.typing-focus-cue button:focus-visible {
+  outline: 2px solid #577549;
+  outline-offset: 3px;
+}
+@media (max-width: 980px) {
+  main .track-switch {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 580px) {
+  main .track-switch {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin: 8px 0;
+  }
+  main .track-switch > :is(button, a) {
+    min-height: 52px;
+  }
+}
+#restart.ui-restart,
+#daily-restart.ui-restart,
+#perf-restart.ui-restart {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border: 1px solid #a9bb9e;
+  border-radius: 7px;
+  background: var(--site-surface);
+  color: var(--site-ink);
+  font:
+    600 0.84rem/1.35 system-ui,
+    sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+.typing-focus-cue .typing-active {
+  padding: 4px 9px;
+  border-radius: 999px;
+  color: #294d30;
+  background: #e4efde;
+  border: 1px solid #afc4a4;
+}
+.typing-focus-cue button {
+  border-radius: 999px;
+}
+#lesson-list .course-step:disabled {
+  opacity: 1;
+  color: #465b49;
+  cursor: not-allowed;
+}
+#lesson-list .course-step:disabled :is(strong, small, .step-num, .step-status) {
+  opacity: 1;
+  color: #465b49;
+}
+#lesson-list .step-status {
+  white-space: nowrap;
+}

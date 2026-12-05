@@ -1,0 +1,19 @@
+name: Feature Request
+description: Propose an improvement to typing practice, analytics, or Type Rivals
+title: '[Feature]: '
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the typing workflow or learning gap this addresses.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe how you envision this working while keeping the app client-side and zero-signup.
+    validations:
+      required: true

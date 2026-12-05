@@ -1,0 +1,90 @@
+<!doctype html>
+<html data-site-page="race" lang="en">
+<head>
+<meta charset="utf-8"><script src="/assets/site-appearance.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#142532">
+<meta name="description" content="Race karts by typing in Type Rivals. Challenge 49 progressive rivals from 12 to 200 WPM, share ghost races with friends, and play the Daily Heat—free in your browser.">
+<title>Type Rivals — Free Kart Typing Game | 200 WPM</title>
+<link rel="icon" href="/keyshift/assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+<link rel="preload" href="/keyshift/assets/sunbreak-coast.webp" as="image">
+<link rel="stylesheet" href="/assets/site-appearance.css"><link rel="stylesheet" href="/assets/typing-personalization.css"><script src="/assets/typing-personalization.js" defer></script></head>
+<body>
+ <header class="topbar">
+  <div class="top-inner"><a class="home-link" href="/" aria-label="Back to 200 WPM practice"><span class="wordmark">200<span>WPM</span></span><span class="home-caption">TYPING<br>PRACTICE</span></a>
+  <div class="top-actions"><button id="race-preferences" type="button" class="icon-button">Preferences</button><button id="sound" class="icon-button" type="button" aria-pressed="false">Effects off</button><button id="music" class="icon-button music-button" type="button" aria-pressed="false" title="Overtake · original race soundtrack">Music off</button><button id="pause" class="icon-button" type="button" hidden>Pause</button></div></div>
+ </header>
+ <main>
+ <div class="game-nav">
+  <div class="game-switch" role="group" aria-label="Type Rivals game modes">
+   <a id="tour-tab" href="/rivals/" aria-pressed="true" aria-current="page">Rivals</a>
+   <a id="arcade-tab" href="/rivals/quick-race/" aria-pressed="false">Quick Race</a><a id="heat-tab" href="/rivals/daily-heat/" aria-pressed="false">Daily Heat</a>
+  </div>
+  <div id="tour-route" class="tour-route"><label for="rival-picker" id="tour-route-state">TYPE RIVALS</label><select id="rival-picker" aria-label="Typing rival"></select><label for="heat-pace" id="heat-label" hidden>PACE GHOST</label><select id="heat-pace" aria-label="Daily Heat pace" hidden><option>25</option><option selected>60</option><option>120</option></select></div>
+ </div>
+ <div class="stage-wrap">
+ <section class="scene" aria-label="Sunbreak Coast kart race">
+  <canvas id="race" aria-hidden="true"></canvas>
+  <div class="scene-shade"></div>
+  <div class="hero-copy"><p class="kicker"><i></i> <span id="circuit-name">SUNBREAK CIRCUIT</span></p><h1>TYPE <span>RIVALS</span></h1><p>Type the passage. Race to the finish.</p></div>
+  <section id="race-radar" class="race-radar" aria-label="Race radar" hidden>
+   <div class="radar-head"><h2>Race radar</h2><span id="radar-place"></span></div>
+   <div class="radar-scale" aria-hidden="true"><span></span><span><b>Start</b><b>Finish</b></span><span>Gap</span></div>
+   <ul id="radar-lanes"></ul>
+  </section>
+  <div class="scene-meter"><span>KART SPEED</span><strong><b id="speed">0</b> <small>KM/H</small></strong><div id="boost-meter" aria-label="Boost charge" role="meter" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><i></i><i></i><i></i><i></i></div><span id="boost-label">4 CLEAN WORDS TO BOOST</span></div>
+  <div class="scene-bottom"><span id="scene-status"><i></i> READY ON THE GRID</span><span id="distance">0 M</span></div>
+ </section>
+ <div id="radio" class="rival-radio" data-silent="true" hidden>
+  <img id="radio-portrait" src="/keyshift/assets/rook-portrait.webp" width="64" height="64" alt="">
+  <div class="radio-message"><div class="radio-label"><strong id="radio-name">ROOK</strong><span>RACE RADIO</span><i aria-hidden="true"></i></div>
+   <p id="radio-line" role="status"></p>
+  </div>
+ </div>
+ </div>
+ <section class="workspace" aria-label="Race controls and telemetry">
+  <div class="session">
+   <div class="mode-bar"><div id="tour-brief" class="tour-brief" hidden><strong id="tour-objective"></strong><span id="tour-tip"></span></div><div id="quick-modes" class="modes" role="group" aria-label="Race mode">
+    <button type="button" data-mode="race" aria-pressed="true">Race <span>FINISH LINE</span></button><button type="button" data-mode="sprint" aria-pressed="false">Sprint <span>30s</span></button><button type="button" data-mode="endurance" aria-pressed="false">Endurance <span>60s</span></button><button type="button" data-mode="precision" aria-pressed="false">Precision <span>45s</span></button><button type="button" data-mode="drill" aria-pressed="false">Weak Keys <span>30s</span></button>
+   </div><div class="run-actions"><button id="placement" class="text-button" type="button" hidden>Placement trial</button><button id="new-course" class="text-button" type="button">Next course</button><button id="restart" class="text-button" type="button">Restart</button><button id="exit-race" class="text-button" type="button" hidden>Exit race</button></div></div>
+   <div id="console" class="typing-card">
+    <div class="card-head"><span id="instruction">Start typing to race</span><button id="erase-word" class="text-button" type="button" hidden>Clear word</button><button id="focus" class="text-button" type="button">Click or tap to type</button><span id="race-input-active" hidden>Typing active</span></div>
+    <div id="finished-actions" class="finished-actions" hidden><strong id="finished-score"></strong><div><button id="race-next" class="primary" type="button">Race again</button><button id="race-retry" class="secondary" type="button">Retry this race</button><button id="tour-continue" class="secondary" type="button">View results</button></div></div>
+    <div id="sector-board" class="sector-board" hidden></div><div id="type-area" class="type-area">
+     <label class="visually-hidden" for="capture">Race typing input. Type the displayed words, including spaces.</label>
+     <input id="capture" class="capture" type="text" maxlength="32" inputmode="text" aria-describedby="accessible-text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+     <p id="accessible-text" class="visually-hidden"></p>
+     <div id="prompt" class="prompt" aria-hidden="true"></div>
+    </div>
+    <div class="card-foot"><span><kbd>Space</kbd> sends a word</span><span><kbd>Backspace</kbd> corrects a slip</span><span><kbd>Esc</kbd> pauses</span><span id="ghost-summary">Finish a race to set a ghost</span></div>
+   </div>
+   <div class="lower-help"><span id="mode-description"></span><label id="pace-select" for="pace">Pace target <select id="pace"><option>25</option><option selected>40</option><option>60</option><option>80</option><option>100</option><option>120</option><option>150</option><option>175</option><option>200</option><option>225</option><option>250</option></select> WPM</label></div>
+  </div>
+  <aside class="telemetry" aria-label="Race telemetry">
+   <div class="telemetry-heading"><h2>TELEMETRY</h2><span id="record">PB —</span></div>
+   <div class="metric-grid"><div><span>NET WPM</span><strong id="wpm">—</strong></div><div><span>ACCURACY</span><strong id="accuracy">—</strong></div><div><span id="time-label">ELAPSED</span><strong id="time">0:00</strong></div></div>
+   <div class="progress-track" id="time-track" aria-hidden="true"><i></i></div>
+   <div class="target-line"><span id="pace-label">TARGET 40 WPM</span><b id="pace-gap" hidden></b></div>
+   <div id="tour-scorecard" class="tour-scorecard" hidden>
+    <span id="tour-score-label">TYPE RIVALS</span><strong id="tour-medal"></strong><p id="tour-best"></p>
+   </div>
+  </aside>
+ </section>
+ <div id="page-seo-guide-slot" class="race-seo-wrap"></div>
+ </main>
+ <dialog id="debrief"><section class="result">
+  <div class="result-head"><span class="kicker" id="result-tag"></span><button id="dismiss" class="icon-button" type="button" aria-label="Close debrief">✕</button></div>
+  <h2 id="result-title">Run complete</h2><p id="result-copy"></p>
+  <div id="rival-reply" class="rival-reply" hidden><img id="rival-reply-portrait" src="/keyshift/assets/rook-portrait.webp" width="44" height="44" alt=""><div><strong id="rival-reply-name">ROOK</strong><p id="rival-reply-line"></p></div></div>
+  <div id="result-metrics" class="result-metrics"></div>
+  <p class="chart-label" id="chart-label">3-SECOND PACE</p><div id="pace-chart" class="result-chart" aria-label="Pace over the run"></div>
+  <p id="sector-detail" class="analysis-line" hidden></p><p id="weak-pairs" class="analysis-line"></p>
+  <p id="finish-order" class="analysis-line" hidden></p>
+  <div class="result-actions"><button id="again" class="primary" type="button">Race again</button><button id="drill-result" class="secondary" type="button">Drill weak keys</button><button id="sector-retry" class="secondary" type="button" hidden>Retry sector</button><button id="fresh-practice" class="secondary" type="button" hidden>Try fresh words</button><button id="tour-replay" class="secondary" type="button" hidden>Rematch</button></div><div id="share-bar" class="share-bar" hidden><span class="share-bar-label">SHARE</span><div class="share-bar-buttons"><button id="share-card-copy" class="secondary" type="button">Copy card</button><button id="share-card-save" class="secondary" type="button">Save PNG</button><button id="share-post" class="secondary" type="button">Share</button><button id="share" class="secondary" type="button">Copy ghost challenge</button></div><span id="share-status" class="share-status" role="status"></span></div><div class="share-link" id="share-link" hidden><label for="challenge-url">Challenge link</label><input id="challenge-url" readonly></div>
+ </section></dialog>
+ <div id="announcer" class="visually-hidden" role="status"></div>
+ <script type="module" src="./game.js"></script>
+</body>
+</html>

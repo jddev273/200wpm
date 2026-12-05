@@ -1,0 +1,11 @@
+title = "200wpm gitleaks configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allowlist non-secret client-side localStorage key identifiers"
+regexes = [
+  '''(?:fortyfive|200wpm)-[a-z0-9-]+-v[0-9]+''',
+  '''200wpm-foundations-sound'''
+]

@@ -1,0 +1,735 @@
+/* Shared readable type scale. Supporting UI never drops below 14px at the
+   default root size; text controls use 16px, and practice text stays larger. */
+:root {
+  font-size: 100%;
+  line-height: 1.5;
+  --ui-body: 1rem;
+  --ui-small: 0.875rem;
+  --ui-muted: #5e6e53;
+  --ui-label: #57674d;
+}
+body {
+  font-size: var(--ui-body);
+}
+button,
+input,
+select,
+textarea {
+  font-size: 1rem;
+}
+.wrap {
+  width: min(1440px, calc(100% - 64px));
+}
+.brand-name,
+.top-center,
+.top-right,
+.eyebrow,
+.kicker,
+footer {
+  font-size: var(--ui-small);
+  line-height: 1.5;
+  color: var(--ui-muted);
+}
+.brand-name {
+  font-size: 0.76rem;
+  line-height: 1.2;
+}
+.brand-mark {
+  font-size: 2rem;
+  letter-spacing: -3.5px;
+}
+.brand-mark .brand-unit {
+  font-size: 0.78rem;
+  margin-top: 2px;
+}
+.topbar {
+  min-height: 54px;
+  height: auto;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  gap: 16px;
+}
+.top-center,
+.top-right {
+  letter-spacing: 0.02em;
+  font-size: 0.78rem;
+}
+.intro > div:first-child {
+  padding: 10px 0 12px;
+}
+.intro h1 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin: 6px 0 6px;
+}
+.intro p,
+.section-head p,
+.trainer-head p,
+.coach-note p,
+.start-guide p,
+.performance-plan > p,
+.performance-heading p,
+.performance-coach p,
+.performance-result > p,
+.performance-tip p,
+.pattern-note,
+.empty-patterns,
+.drill-values p,
+.drill-comparison > p,
+.session-diagnosis p,
+.skill-card p,
+.skill-card .skill-rules,
+.personal-record > p,
+.insight-intro,
+.tip-card p,
+.technique p,
+.honesty,
+.course-note,
+.performance-table-wrap .empty-history {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ui-muted);
+}
+.performance-layout {
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 22px;
+}
+.performance-plan {
+  padding: 24px 19px;
+}
+.exercise-button {
+  grid-template-columns: minmax(0, 1fr) 18px;
+  gap: 10px;
+  padding: 14px 12px;
+  min-height: 76px;
+}
+.exercise-button strong {
+  font-size: 1rem;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.exercise-button small {
+  font:
+    400 0.875rem/1.5 'DM Sans',
+    sans-serif;
+  letter-spacing: 0;
+  color: var(--ui-muted);
+  overflow-wrap: anywhere;
+}
+.exercise-button > b {
+  font-size: 1.125rem;
+}
+.performance-tip > span,
+.performance-tip > strong,
+.performance-tip button,
+.text-button,
+.primary-button {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.performance-tip > strong {
+  font-size: 1rem;
+  color: #4d643f;
+}
+.performance-tip button {
+  padding: 12px;
+  white-space: normal;
+  max-width: 100%;
+  min-height: 44px;
+}
+.primary-button {
+  max-width: 100%;
+  padding: 13px 17px;
+  white-space: normal;
+  min-height: 46px;
+}
+.profile-controls {
+  gap: 16px;
+  padding: 18px;
+  align-items: end;
+}
+.profile-controls label {
+  flex: 1 1 180px;
+  min-width: 0;
+  gap: 7px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--ui-label);
+}
+.profile-controls select {
+  width: 100%;
+  max-width: none;
+  min-height: 44px;
+  font-size: 1rem;
+  padding: 10px 28px 10px 12px;
+  line-height: 1.4;
+  color: #4f633f;
+}
+.profile-controls button {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  min-height: 44px;
+  padding: 10px 12px;
+  white-space: normal;
+}
+.profile-controls > p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.backup-controls {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.content-picker {
+  font-size: 0.875rem;
+  gap: 8px;
+  line-height: 1.45;
+  color: var(--ui-label);
+  white-space: normal;
+}
+.content-picker select {
+  font-size: 1rem;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 10px 30px 10px 12px;
+}
+.performance-heading {
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.performance-heading h2,
+.trainer-head h2 {
+  line-height: 1.2;
+}
+.performance-coach {
+  padding: 16px 18px;
+}
+.performance-metrics {
+  gap: 20px;
+  padding-top: 26px;
+  padding-bottom: 23px;
+}
+.performance-metrics > div > span,
+.live-stats span,
+.round-indicator > span {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  letter-spacing: 0.025em;
+  color: var(--ui-label);
+}
+.performance-metrics small,
+.live-stats small {
+  font-size: 0.875rem;
+  color: var(--ui-muted);
+}
+.performance-metrics .target-stat strong {
+  font-size: 1.25rem;
+  color: #627b4e;
+}
+.performance-text,
+.text-display {
+  font-size: 1.375rem;
+  line-height: 1.9;
+}
+.performance-passage {
+  padding-top: 28px;
+  min-height: 230px;
+}
+.performance-hint,
+.input-status,
+.trainer-bottom,
+.performance-toolbar > span,
+.performance-toolbar button,
+.performance-round-results > span,
+.pace-guide,
+.pace-guide label,
+.pace-guide strong {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--ui-muted);
+}
+.performance-hint,
+.input-status,
+.trainer-bottom,
+.performance-toolbar {
+  flex-wrap: wrap;
+  row-gap: 12px;
+}
+.performance-toolbar button,
+.restart {
+  min-height: 44px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.performance-toolbar > span {
+  flex: 1 1 280px;
+}
+.pace-guide {
+  gap: 12px;
+  padding-top: 16px;
+}
+.pace-guide input {
+  width: 18px;
+  height: 18px;
+}
+.pace-guide strong {
+  margin-left: 0;
+}
+.passage-preview {
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 14px;
+}
+.passage-preview > span {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ui-label);
+}
+.passage-preview p {
+  font-size: 1rem;
+  line-height: 1.7;
+  max-height: none;
+  color: #78866b;
+}
+.advanced-guide > summary,
+.advanced-guide summary span,
+.start-guide summary,
+.start-guide summary span {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.advanced-guide > summary {
+  min-height: 36px;
+}
+.advanced-guide summary span {
+  font-size: 0.875rem;
+}
+.keyboard-title,
+.keyboard-controls,
+.keyboard-controls button,
+.finger-hint,
+.finger-hint strong,
+.finger-hint #home-reminder,
+.guide-note {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.keyboard-title,
+.keyboard-controls {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.keyboard-controls button {
+  min-height: 44px;
+  padding: 9px 12px;
+}
+.finger-hint {
+  padding: 12px;
+}
+.keyboard-key {
+  font-size: 1rem;
+}
+.home-map {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+.hand > span {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ui-label);
+}
+.hand > div {
+  display: grid;
+  grid-template-columns: repeat(4, 56px);
+  gap: 6px;
+}
+.hand b {
+  width: 56px;
+  height: 74px;
+  font-size: 1.375rem;
+}
+.hand small {
+  font:
+    500 0.875rem/1.3 'DM Sans',
+    sans-serif;
+  margin-top: 7px;
+}
+.course-step {
+  grid-template-columns: 26px minmax(0, 1fr) 20px;
+  gap: 9px;
+  padding: 13px 10px;
+}
+.course-step .step-num,
+.course-step small,
+.course-head > span {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.course-step strong {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.course-step small {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--ui-muted);
+}
+.course-head {
+  gap: 12px;
+}
+.clear-progress {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  min-height: 44px;
+}
+.card-number,
+.focus-head,
+.progress-row,
+.progress-stat span,
+.tip-number,
+.insight-note,
+.record-caption,
+.record-number small,
+.history-heading > span,
+.performance-history th,
+.performance-history td small,
+.transition-row b small,
+.transition-row div > span,
+.diagnosis-types > span,
+.drill-values > div > span,
+.drill-values strong small,
+.skill-row small {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--ui-muted);
+}
+.record-caption,
+.focus-head,
+.progress-row {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.transition-row > strong {
+  min-width: 60px;
+  flex-shrink: 0;
+}
+.transition-row b {
+  font-size: 1rem;
+  color: #506c40;
+}
+.transition-row div {
+  min-width: 0;
+}
+.transition-row div > span {
+  overflow-wrap: anywhere;
+}
+.performance-history td,
+.skill-row > span,
+.text-sources,
+.text-sources summary {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ui-muted);
+}
+.performance-history th {
+  font-size: 0.875rem;
+}
+.performance-history td {
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+.performance-history td small {
+  display: block;
+  margin-left: 0;
+  margin-top: 5px;
+  white-space: normal;
+  max-width: 230px;
+}
+.performance-series {
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+.series-caption,
+.series-bars span,
+.series-bars small {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--ui-muted);
+}
+.series-bars {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(44px, 1fr);
+  height: 144px;
+  gap: 8px;
+}
+.series-bars > div {
+  min-width: 44px;
+  max-width: none;
+}
+.series-bars i {
+  flex-shrink: 0;
+}
+.drill-values {
+  gap: 24px;
+}
+.drill-values strong small {
+  display: block;
+}
+.skill-row {
+  grid-template-columns: 70px minmax(0, 1fr) minmax(100px, 1fr);
+}
+footer {
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+@media (max-width: 1100px) {
+  .performance-layout {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+  .performance-insights {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 1024px) {
+  .wrap {
+    width: calc(100% - 40px);
+  }
+  .performance-layout,
+  .workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .exercise-list,
+  .lesson-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .performance-plan > .kicker,
+  .performance-plan > h3,
+  .performance-plan > p,
+  .performance-plan > .text-button {
+    display: block;
+  }
+  .performance-plan > .performance-tip {
+    display: block;
+  }
+  .performance-heading {
+    flex-wrap: wrap;
+  }
+  .content-picker {
+    flex-direction: column;
+    align-items: start;
+  }
+  .performance-text,
+  .text-display {
+    font-size: 1.375rem;
+  }
+  .guide-content {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .top-center,
+  .top-right {
+    display: none;
+  }
+  .topbar {
+    min-height: 80px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+  .performance-heading,
+  .performance-metrics,
+  .performance-result {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .performance-coach p,
+  .coach-note p {
+    font-size: 1rem;
+  }
+  .performance-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .performance-metrics .target-stat {
+    grid-column: 1/-1;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .performance-metrics .target-stat > span {
+    margin: 0;
+    font-size: 0.875rem;
+  }
+  .performance-metrics .target-stat strong {
+    font-size: 1.125rem;
+  }
+  .performance-insights {
+    grid-template-columns: 1fr;
+  }
+  .history-heading {
+    flex-wrap: wrap;
+  }
+  .history-heading > span {
+    display: block;
+    text-align: left;
+  }
+  .keyboard-title span:last-child {
+    display: none;
+  }
+  .finger-hint #home-reminder {
+    display: none;
+  }
+  .keyboard-controls {
+    font-size: 0.875rem;
+  }
+  .keyboard-controls button {
+    font-size: 0.875rem;
+  }
+  .pace-guide > span {
+    display: block;
+  }
+  .pace-guide label,
+  .pace-guide strong {
+    font-size: 0.875rem;
+  }
+  .input-status,
+  #error-message {
+    font-size: 0.875rem;
+  }
+}
+@media (max-width: 500px) {
+  .wrap {
+    width: calc(100% - 28px);
+  }
+  .exercise-list,
+  .lesson-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .exercise-button {
+    min-height: 72px;
+    padding: 14px;
+  }
+  .exercise-button strong {
+    font-size: 1rem;
+  }
+  .exercise-button small {
+    font-size: 0.875rem;
+  }
+  .performance-text,
+  .text-display {
+    font-size: 1.25rem;
+    line-height: 1.95;
+  }
+  .performance-passage {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .profile-controls {
+    padding: 15px;
+    gap: 14px;
+  }
+  .profile-controls label {
+    flex-basis: 100%;
+  }
+  .profile-controls select {
+    max-width: 100%;
+    font-size: 1rem;
+  }
+  .backup-controls {
+    margin-left: 0;
+    width: 100%;
+  }
+  .backup-controls button {
+    flex: 1;
+  }
+  .performance-hint {
+    font-size: 0.875rem;
+  }
+  .performance-toolbar {
+    align-items: start;
+  }
+  .performance-metrics strong {
+    font-size: 1.625rem;
+  }
+  .performance-metrics > div:first-child strong {
+    font-size: 2.25rem;
+  }
+  .diagnosis-types,
+  .drill-values {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .skill-row {
+    grid-template-columns: 55px minmax(0, 1fr);
+  }
+  .skill-row small {
+    grid-column: 2;
+    text-align: left;
+  }
+  .hand > div {
+    grid-template-columns: repeat(4, 56px);
+    gap: 5px;
+  }
+  .hand b {
+    width: 56px;
+    height: 74px;
+  }
+  .hand small {
+    font-size: 0.875rem;
+  }
+  .trainer-bottom {
+    align-items: start;
+  }
+  .live-stats {
+    gap: 16px 24px;
+  }
+  .live-stats span {
+    font-size: 0.875rem;
+  }
+}
+@media (max-width: 1100px) {
+}
+@media (max-width: 660px) {
+}
+@media (max-width: 660px) {
+}
+
+#course-count {
+  white-space: nowrap;
+  flex: none;
+}
+.browse-lessons,
+.site-preferences {
+  font:
+    600 0.82rem/1 'DM Sans',
+    system-ui,
+    sans-serif;
+  border: 1px solid #c9d6bd;
+  border-radius: 8px;
+  background: #fffef9;
+  color: #253b2b;
+  padding: 0 11px;
+  min-height: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.browse-lessons {
+  margin: 4px 0 12px;
+}
+.browse-lessons[aria-pressed='true'] {
+  background: #dce8d2;
+}
+.topbar .top-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: nowrap;
+}

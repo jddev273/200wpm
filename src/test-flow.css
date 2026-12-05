@@ -1,0 +1,152 @@
+#test-lab {
+  max-width: 1040px;
+  margin-inline: auto;
+}
+#test-lab .lab-heading {
+  padding: 6px 0 6px;
+}
+#test-lab .lab-heading h1 {
+  font-size: clamp(1.28rem, 2.1vw, 1.65rem);
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+#test-lab .lab-subtitle {
+  margin: 3px 0 0;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--site-muted, #51634a);
+}
+#test-lab .lab-body {
+  border: 0;
+  background: var(--lab-face, #f8f7f0);
+  box-shadow: none;
+  border-radius: 12px;
+}
+#test-lab .lab-body[data-theme='paper'] {
+  --lab-face: #f6f5ef;
+  --lab-muted: #4f6357;
+  --lab-line: #aebfb3;
+  --lab-soft: #eaf0e7;
+}
+#test-lab .lab-body :is(.lab-bar, .lab-live, .lab-options) {
+  border: 0;
+}
+#test-lab .lab-modes button,
+#test-lab .lab-top-actions button,
+#test-lab .lab-presets button {
+  border-color: transparent;
+}
+#test-lab .lab-body .lab-type {
+  padding-inline: 10px;
+  min-height: 0;
+  box-shadow: none;
+}
+#test-lab #lab-prompt {
+  background: transparent;
+  mask-image: none;
+}
+#test-lab #lab-prompt.lab-flow-passage {
+  position: relative;
+  height: calc(var(--lab-font) * 4.74);
+  min-height: calc(var(--lab-font) * 4.74);
+  line-height: 1.58;
+  white-space: pre-wrap;
+  overflow: hidden;
+  overflow-anchor: none;
+  scrollbar-width: none;
+  scroll-behavior: auto !important;
+}
+.flow-word {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+.flow-caret {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: var(--flow-height);
+  background: var(--prompt-hot, var(--lab-accent, #326142));
+  border-radius: 2px;
+  z-index: 1;
+  pointer-events: none;
+  transform: translate3d(var(--flow-x, 0), var(--flow-y, 0), 0);
+  transition: transform 85ms ease-out;
+}
+[data-caret='block'] .flow-caret,
+html[data-prompt-caret='block'] .flow-caret {
+  width: var(--flow-width);
+  opacity: 0.42;
+}
+[data-caret='underline'] .flow-caret,
+html[data-prompt-caret='underline'] .flow-caret {
+  width: var(--flow-width);
+  height: 2px;
+  transform: translate3d(var(--flow-x, 0), calc(var(--flow-y, 0) + var(--flow-height)), 0);
+}
+[data-caret='none'] .flow-caret,
+html[data-prompt-caret='none'] .flow-caret {
+  display: none;
+}
+#test-lab .lab-ribbon {
+  opacity: 0.45;
+}
+#test-lab .typing-focus-cue .typing-active {
+  display: none;
+}
+#test-lab .lab-bottom {
+  border: 0;
+}
+#test-lab .lab-body .lab-live {
+  font-variant-numeric: tabular-nums;
+}
+body.typing-focus:not(.typing-focus-peek)
+  :is(.topbar, .track-switch, .lab-heading, .lab-history, #page-seo-guide-slot, footer),
+body.typing-focus:not(.typing-focus-peek)
+  #test-lab
+  .lab-running
+  :is(.lab-bar, .lab-options, .lab-settings, .lab-source, .typing-focus-cue),
+body.typing-focus:not(.typing-focus-peek) #test-lab .lab-running:not([data-mode='zen']) .lab-bottom,
+body.typing-focus:not(.typing-focus-peek)
+  #test-lab
+  .lab-running[data-mode='zen']
+  .lab-bottom
+  :not(#lab-end):not(.lab-tools) {
+  opacity: 0;
+  pointer-events: none;
+}
+body.typing-focus:not(.typing-focus-peek) #test-lab .lab-running .lab-type:focus-within {
+  box-shadow: none;
+}
+body.typing-focus
+  :is(
+    .topbar,
+    .track-switch,
+    .lab-heading,
+    .lab-history,
+    #page-seo-guide-slot,
+    footer
+  ):focus-within,
+body.typing-focus
+  #test-lab
+  .lab-running
+  :is(.lab-bar, .lab-options, .lab-settings, .lab-bottom):focus-within {
+  opacity: 1;
+  pointer-events: auto;
+}
+#test-lab :is(.lab-bar, .lab-options, .lab-settings, .lab-bottom, .lab-source, .typing-focus-cue),
+body:has(#test-lab:not([hidden]))
+  :is(.topbar, .track-switch, .lab-heading, .lab-history, #page-seo-guide-slot, footer) {
+  transition: opacity 180ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-caret,
+  #test-lab :is(.lab-bar, .lab-options, .lab-settings, .lab-bottom, .lab-source, .typing-focus-cue),
+  body:has(#test-lab:not([hidden]))
+    :is(.topbar, .track-switch, .lab-heading, .lab-history, #page-seo-guide-slot, footer) {
+    transition: none;
+  }
+}

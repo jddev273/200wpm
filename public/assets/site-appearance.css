@@ -1,0 +1,197 @@
+.site-appearance{display:inline-flex;align-items:center;gap:6px;font:600 .79rem/1.15 system-ui,sans-serif;letter-spacing:normal;text-transform:none;color:inherit}
+.site-appearance select{max-width:100%;min-height:36px;padding:5px 8px;border:1px solid var(--site-line,#a6b9a5);border-radius:7px;background:var(--site-surface,#fffef9);color:var(--site-ink,#253b2b);font:inherit}
+.site-appearance select:focus-visible{outline:2px solid #729477;outline-offset:2px}
+.topbar .top-right{display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+html[data-site-page=race] .site-appearance select{background:#1c3242;color:#f6f4eb;border-color:#587382}
+@media(max-width:740px){
+ .site-appearance>span{display:none}
+ html[data-site-page=race] .top-inner .top-actions{grid-template-columns:repeat(4,minmax(0,1fr))}
+ html[data-site-page=race] .site-appearance select{width:100%;min-height:44px;padding-inline:3px}
+}
+@media(max-width:400px){
+ .topbar.wrap .top-right{gap:4px}
+ .topbar.wrap .site-preferences{padding-inline:6px}
+ .site-appearance select{padding-inline:5px}
+}
+
+html[data-site-theme=night]{
+ color-scheme:dark;
+ --site-ground:#101b17;--site-surface:#182620;--site-raised:#203128;
+ --site-line:#43594d;--site-ink:#edf6ee;--site-muted:#b5c9b8;
+ --site-selected:#a8d3b3;--site-on-selected:#15261b;--site-selected-detail:#2c5239;
+ --ui-muted:var(--site-muted);--ui-label:#b9d0bf;
+ background:var(--site-ground);color:var(--site-ink)
+}
+html[data-site-theme=night]:not([data-site-page=race]) body{background:var(--site-ground);color:var(--site-ink)}
+html[data-site-theme=night] body .topbar,
+html[data-site-theme=night] body footer{border-color:var(--site-line);color:var(--site-muted)}
+html[data-site-theme=night][data-site-page=practice] :is(.trainer,.insights,.course,.lesson,.start-guide,.lab-history,.daily-board,.daily-archive,.performance-layout .performance-plan,.performance-console,.personal-record,.transition-card,.performance-history,.progress-panel,.progress-data,.prompt-preferences,.lab-command){
+ background:var(--site-surface);border-color:var(--site-line);color:var(--site-ink)
+}
+html[data-site-theme=night][data-site-page=practice] :is(.coach-note,.keyboard-wrap,.finger-hint,.goal-pill,.result,.key-card,.profile-controls,.performance-coach,.performance-result,.drill-comparison,.skill-card,.progress-totals>div,#progress-stats>div,.lab-coach,#daily-result,.daily-share-fallback,#progress-chart){
+ background:var(--site-raised);color:var(--site-ink);border-color:var(--site-line)
+}
+html[data-site-theme=night][data-site-page=practice] :is(
+ main h1,main h2,main h3,.daily-stats strong,.performance-metrics strong,.live-stats strong,.round-indicator strong,.course-step strong,
+ .key-card strong,.keyboard-title,.keyboard-controls>span,.finger-hint strong,.prompt-preferences h2,.practice-discovery strong,.lab-heading h1 span
+){color:var(--site-ink)}
+html[data-site-theme=night][data-site-page=practice] :is(
+ .intro p,.coach-note p,.trainer-head p,.start-guide p,.course-note,.course-head .kicker,.course-step small,.step-num,.step-status,
+ .daily-heading p,.daily-note,.daily-toolbar,.daily-stats span,#daily-streak,.daily-archive li span,
+ .live-stats span,.speed-explainer,.typing-hint,.kicker,.eyebrow,.lesson-keyboard>summary,.start-guide>summary,
+ .performance-heading p,.performance-passage,.performance-description,.performance-metrics>div>span,.performance-plan small,
+ .record-caption,.pattern-note,.profile-controls label,.progress-totals span,#progress-stats dt,.progress-heading p,.test-milestone,#progress-shared-note
+){color:var(--site-muted)}
+html[data-site-theme=night][data-site-page=practice] :is(.course-step,.keyboard-key,.keyboard-controls button,.guide-replay,.browse-lessons,.site-preferences,.daily-actions button,.daily-archive button,.daily-archive input,.daily-share-fallback input,.exercise-button,.performance-toolbar button,.profile-controls button,.profile-controls select,.content-picker select,.performance-tip button,.progress-panel select,.progress-panel button,.test-benchmark-grid a,.restart,.text-button){
+ background:var(--site-raised);border-color:var(--site-line);color:var(--site-ink)
+}
+html[data-site-theme=night][data-site-page=practice] :is(main .track-switch>.keyshift-link,.keyboard-key.home,.hand b,.typing-focus-cue .typing-active){
+ background:#263d31;color:var(--site-ink);border-color:var(--site-line)
+}
+html[data-site-theme=night][data-site-page=practice] :is(.keyboard-key.current,.hand b.anchor,.course-step.active,.exercise-button.active,.primary-button){
+ background:var(--site-selected);color:var(--site-on-selected);border-color:var(--site-selected)
+}
+html[data-site-theme=night][data-site-page=practice] :is(.course-step.active strong,.course-step.active small,.course-step.active .step-num,.exercise-button.active strong,.exercise-button.active small),
+html[data-site-theme=night][data-site-page=practice] #lesson-list .course-step.active :is(strong,small,.step-num,.step-status){color:var(--site-on-selected)}
+html[data-site-theme=night][data-site-page=practice] #lesson-list .course-step:disabled,
+html[data-site-theme=night][data-site-page=practice] #lesson-list .course-step:disabled :is(strong,small,.step-num,.step-status){color:var(--site-muted)}
+html[data-site-theme=night][data-site-page=practice] :is(main .track-switch>a.active,main .track-switch>a[aria-pressed=true]){color:var(--site-on-selected)}
+html[data-site-theme=night][data-site-page=practice] :is(main a:not(.keyshift-link):not(.race-discovery):not(.active):not([aria-pressed=true]),footer a){color:#bbdfc6}
+html[data-site-theme=night][data-site-page=practice] #test-lab .lab-body[data-theme=paper]{
+ --lab-face:var(--site-ground);--lab-ink:var(--site-ink);--lab-muted:var(--site-muted);
+ --lab-line:var(--site-line);--lab-soft:var(--site-raised);--lab-accent:#b0dab9;--lab-error:#ffc0ba;--lab-error-bg:#652a2a
+}
+html[data-site-theme=night][data-site-page=practice]:not([data-prompt-theme]) :is(#daily-prompt,#text-display,#perf-text){color:#afc6b6;background:transparent}
+html[data-site-theme=night][data-site-page=practice]:not([data-prompt-theme]) :is(#daily-prompt,#text-display,#perf-text) :is(.correct,.right,.ok){color:#edf6ee}
+html[data-site-theme=night][data-site-page=practice]:not([data-prompt-theme]) :is(#daily-prompt,#text-display,#perf-text) :is(.wrong,.error){color:#ffc0ba;background:#5d2b2c}
+html[data-site-theme=night][data-site-page=practice]:not([data-prompt-theme]) :is(#daily-prompt,#text-display,#perf-text) :is(.current,.cursor){color:#18281b;background:#b5dbb4}
+html[data-site-theme=night][data-site-page=practice] .daily-passage:focus-within{background:var(--site-raised)}
+html[data-site-theme=night] .prompt-preferences :is(button,select),
+html[data-site-theme=night] .lab-command :is(input,button){
+ background:var(--site-raised);color:var(--site-ink);border-color:var(--site-line)
+}
+html[data-site-theme=night] .prompt-preferences{background:var(--site-surface);color:var(--site-ink);border-color:var(--site-line)}
+html[data-site-theme=night][data-site-page=info] :is(main,textarea,input[type=email]){
+ background:var(--site-surface);color:var(--site-ink);border-color:var(--site-line)
+}
+html[data-site-theme=night][data-site-page=info] a{color:#bbdfc6}
+html[data-site-theme=night][data-site-page=info] main button{background:var(--site-selected);color:var(--site-on-selected);border-color:var(--site-selected)}
+html[data-site-theme=night][data-site-page=info] main button.secondary-btn{background:var(--site-raised);color:var(--site-ink);border-color:var(--site-line)}
+html[data-site-theme=night][data-site-page=race] .topbar{background:transparent;color:#f6f4eb;border-color:transparent}
+html[data-site-theme=light][data-site-page=race]{
+ color-scheme:light;
+ --bg:#f6f5ef;--panel:#fffef9;--line:#d4ddd0;--text:#1d2e26;--muted:#52665c;
+ --amber:#c97b12;--cyan:#1f6f68;--red:#c43b2c;
+ background:var(--bg);color:var(--text)
+}
+html[data-site-theme=light][data-site-page=race] body{background:var(--bg);color:var(--text)}
+html[data-site-theme=light][data-site-page=race] .topbar{background:transparent;color:#292d27;border-color:transparent}
+html[data-site-theme=light][data-site-page=race] .topbar :is(.game-title,.site-appearance,.wordmark,.wordmark span){color:#292d27}
+html[data-site-theme=light][data-site-page=race] .topbar .home-caption{color:#4e594c}
+html[data-site-theme=light][data-site-page=race] .site-appearance select{background:#fffef9;color:#253b2b;border-color:#c9d6bd}
+html[data-site-theme=light][data-site-page=race] .scene{border-color:#c6d1c3}
+html[data-site-theme=light][data-site-page=race] .game-switch{background:#e9ece3;border-color:#cfd8c9}
+html[data-site-theme=light][data-site-page=race] .game-switch :is(button,a){color:#3c5246}
+html[data-site-theme=light][data-site-page=race] .game-switch :is(button,a)[aria-pressed=false]:not(:disabled):not([aria-disabled=true]):hover{color:#1b2e24}
+html[data-site-theme=light][data-site-page=race] .game-switch :is(button,a)[aria-pressed=true]{background:#233d2d;color:#fffef9;box-shadow:0 1px 4px #1d332626}
+html[data-site-theme=light][data-site-page=race] .tour-route label,
+html[data-site-theme=light][data-site-page=race] .tour-scorecard>span{color:#496154}
+html[data-site-theme=light][data-site-page=race] :is(#rival-picker,#heat-pace,.lower-help select){background:#fffef9;color:#1d2e26;border-color:#c6d2c0}
+html[data-site-theme=light][data-site-page=race] .tour-brief strong{color:#1d2e26}
+html[data-site-theme=light][data-site-page=race] .tour-brief span{color:#52665c}
+html[data-site-theme=light][data-site-page=race] .modes button{color:#4a5f54}
+html[data-site-theme=light][data-site-page=race] .modes button span{color:#6a7d72}
+html[data-site-theme=light][data-site-page=race] .modes button:hover{color:#1d2e26;background:#ecefe6}
+html[data-site-theme=light][data-site-page=race] .modes button[aria-pressed=true]{background:#233d2d;border-color:#233d2d;color:#fffef9}
+html[data-site-theme=light][data-site-page=race] .modes button[aria-pressed=true] span{color:#d8e7da}
+html[data-site-theme=light][data-site-page=race] .text-button{background:#fffef9;border-color:#c8d4c1;color:#24382d}
+html[data-site-theme=light][data-site-page=race] .text-button:hover{background:#eef3e9;border-color:#8fa687;color:#16271e}
+html[data-site-theme=light][data-site-page=race] #focus{color:#233d2d;border-color:#a5ba9c;background:#eef3e9}
+html[data-site-theme=light][data-site-page=race] #race-input-active{color:#24482d;background:#e4efde;border-color:#afc4a4}
+html[data-site-theme=light][data-site-page=race] #exit-race{color:#8f2b1f;border-color:#dca298;background:#fff4f2}
+html[data-site-theme=light][data-site-page=race] .typing-card,
+html[data-site-theme=light][data-site-page=race] .telemetry{background:#fffef9;border-color:#d4ddd0;box-shadow:0 8px 26px #233d2d0a}
+html[data-site-theme=light][data-site-page=race] .typing-card:focus-within{border-color:#7d9c73}
+html[data-site-theme=light][data-site-page=race] .card-head,
+html[data-site-theme=light][data-site-page=race] .card-foot{border-color:#e4eadf;color:#52665c;background:#f7f8f2}
+html[data-site-theme=light][data-site-page=race] .card-head span:first-child{color:#8a520a;font-weight:700}
+html[data-site-theme=light][data-site-page=race] .typing-card.blocked .card-head{background:#fde9e6}
+html[data-site-theme=light][data-site-page=race] .typing-card.blocked .card-head span:first-child{color:#8f2419}
+html[data-site-theme=light][data-site-page=race] .sector-board>div{background:#f4f6f0;color:#4e6358}
+html[data-site-theme=light][data-site-page=race] .sector-board b{color:#1d2e26}
+html[data-site-theme=light][data-site-page=race] .sector-board>div[data-active=true]{background:#e8f0e4;color:#182a20;box-shadow:inset 0 -2px #233d2d}
+html[data-site-theme=light][data-site-page=race] .sector-board>div[data-active=true] :is(span,b){color:#182a20}
+html[data-site-theme=light][data-site-page=race] .sector-board>div[data-gain=true] b{color:#1c6e58}
+html[data-site-theme=light][data-site-page=race] .sector-board>div[data-gain=false] b{color:#b63727}
+html[data-site-theme=light][data-site-page=race]:not([data-prompt-theme]):not([data-typing-palette]) .prompt{color:#5e7067;background:#fffef9}
+html[data-site-theme=light][data-site-page=race]:not([data-prompt-theme]):not([data-typing-palette]) .prompt-line.preview{color:#87968e}
+html[data-site-theme=light][data-site-page=race]:not([data-prompt-theme]):not([data-typing-palette]) .ch.ok{color:#192b21}
+html[data-site-theme=light][data-site-page=race]:not([data-prompt-theme]):not([data-typing-palette]) .ch.cursor{color:#211606;background:#ffdfab;border-bottom:2px solid #c58a24}
+html[data-site-theme=light][data-site-page=race]:not([data-prompt-theme]):not([data-typing-palette]) .ch.error{color:#7a1812;background:#ffd8d2;border-bottom-color:#d44638}
+html[data-site-theme=light][data-site-page=race] .card-foot kbd{background:#eef1e8;border-color:#c6d0c1;color:#24382d}
+html[data-site-theme=light][data-site-page=race] #ghost-summary,
+html[data-site-theme=light][data-site-page=race] .ghost-summary{color:#2d6150}
+html[data-site-theme=light][data-site-page=race] .telemetry h2,
+html[data-site-theme=light][data-site-page=race] .metric-grid strong,
+html[data-site-theme=light][data-site-page=race] .result-metrics strong,
+html[data-site-theme=light][data-site-page=race] .tour-scorecard strong,
+html[data-site-theme=light][data-site-page=race] .finished-actions strong{color:#1c2d25}
+html[data-site-theme=light][data-site-page=race] .metric-grid div{border-left-color:#dce3d7}
+html[data-site-theme=light][data-site-page=race] .progress-track{background:#e4eadf}
+html[data-site-theme=light][data-site-page=race] .target-line b{color:#235e4a}
+html[data-site-theme=light][data-site-page=race] .tour-scorecard p{color:#52665c}
+html[data-site-theme=light][data-site-page=race] .rival-reply{background:#f2f5ee;border-color:#d5dfd0}
+html[data-site-theme=light][data-site-page=race] .rival-reply strong{color:#1d2e26}
+html[data-site-theme=light][data-site-page=race] .rival-reply p{color:#41554b}
+html[data-site-theme=light][data-site-page=race] .race-radar-dock .race-radar{background:#fffef9;border-color:#d4ddd0;color:#1d2e26;box-shadow:none}
+html[data-site-theme=light][data-site-page=race] .race-radar-dock .radar-head h2{color:#1d2e26}
+html[data-site-theme=light][data-site-page=race] .race-radar-dock .radar-scale{color:#5a6e64}
+html[data-site-theme=light][data-site-page=race] .race-radar-dock #radar-place{color:#8f540a}
+html[data-site-theme=light][data-site-page=race] .race-radar-dock .radar-name{color:#1d2e26;font-weight:700}
+html[data-site-theme=light][data-site-page=race] .race-radar-dock [data-racer=you] :is(.radar-name,.radar-gap){color:#8f540a;font-weight:700}
+html[data-site-theme=light][data-site-page=race] .race-radar-dock .radar-track{border-color:#c6d2c0;background:linear-gradient(#c6d2c0,#c6d2c0) center/100% 1px no-repeat}
+html[data-site-theme=light][data-site-page=race] .race-radar-dock .radar-track i{box-shadow:0 0 0 1px #1d2e2655}
+html[data-site-theme=light][data-site-page=race] dialog{background:#fffef9;color:#1d2e26;border-color:#c8d4c1;box-shadow:0 24px 80px #1b2d2238}
+html[data-site-theme=light][data-site-page=race] .result-metrics>div{background:#f1f4ec}
+html[data-site-theme=light][data-site-page=race] .share-link input{background:#f6f7f2;color:#1d2e26;border-color:#c9d5c3}
+html[data-site-theme=light][data-site-page=race] .share-bar{border-top-color:#d6dfd0}
+html[data-site-theme=light][data-site-page=race] .share-bar-label{color:#55675c}
+html[data-site-theme=light][data-site-page=race] .share-bar-buttons [data-highlight=true]{background:#233d2d;border-color:#233d2d;color:#fffef9}
+html[data-site-theme=light][data-site-page=race] .share-status{color:#235e4a}
+html[data-site-theme=light][data-site-page=race] .primary{background:#233d2d;border-color:#233d2d;color:#fffef9}
+html[data-site-theme=light][data-site-page=race] .secondary{background:#fffef9;border-color:#b8c7b2;color:#233d2d}
+html[data-site-theme=light][data-site-page=race] .race-site-footer{border-top:1px solid #dcded5;color:#5b675b}
+html[data-site-theme=light][data-site-page=race] .race-site-footer a{color:#233d2d}
+html[data-site-theme=night][data-site-page=practice][data-prompt-theme] #test-lab :is(#lab-prompt,#lab-input){background:var(--prompt-face);color:var(--prompt-ink)}
+html[data-site-theme=night][data-site-page=practice] :is(#restart.ui-restart,#daily-restart.ui-restart,#perf-restart.ui-restart,.typing-focus-cue button){
+ background:var(--site-raised);color:var(--site-ink);border-color:var(--site-line)
+}
+html[data-site-theme=night][data-site-page=practice] :is(.lab-history th,.lab-history td,.progress-panel th,.progress-panel td,.performance-history th,.performance-history td){border-color:var(--site-line)}
+html[data-site-theme=night][data-site-page=practice] #performance-track .perf-coach-details{background:var(--site-raised);border-color:var(--site-line)}
+html[data-site-theme=night][data-site-page=practice] #performance-track :is(.perf-coach-details>summary,.perf-coach-details .performance-coach p,.performance-heading p,.performance-metrics>div>span,.performance-hint,.performance-toolbar>span,.advanced-guide>summary,#perf-share-status){color:var(--site-muted)}
+html[data-site-theme=night][data-site-page=practice] #performance-track :is(.perf-guide-toggle,.perf-secondary-btn,.perf-share-bar button){background:var(--site-raised);border-color:var(--site-line);color:var(--site-ink)}
+html[data-site-theme=night][data-site-page=practice] #performance-track :is(.perf-guide-toggle[aria-expanded=true],.perf-share-bar button[data-highlight=true]){background:#d7f1dc;border-color:#d7f1dc;color:#102117}
+html[data-site-theme=night][data-site-page=practice] #performance-track .perf-share-bar{border-top-color:var(--site-line)}
+html[data-site-theme=night][data-site-page=practice] #performance-track .exercise-button.active small{color:#1f3827}
+#performance-track .perf-emulate-toggle{display:inline-flex;align-items:center;gap:6px;font:600 .8rem/1.2 'DM Sans',sans-serif;color:#2b4431;cursor:pointer;padding:4px 8px;border:1px solid #c9d8c0;border-radius:6px;background:#f8fbf3}
+#performance-track .perf-emulate-toggle input{accent-color:#233d2d;margin:0}
+html[data-site-theme=night][data-site-page=practice] #performance-track .perf-emulate-toggle{background:var(--site-ground);border-color:var(--site-line);color:var(--site-ink)}
+html[data-site-theme=night][data-site-page=practice] #performance-track .perf-emulate-toggle input{accent-color:#b5dbb4}
+html[data-site-theme=night][data-site-page=info] .changelog-intro,
+html[data-site-theme=night][data-site-page=info] .changelog-meta{color:var(--site-muted)}
+html[data-site-theme=night][data-site-page=info] .changelog-entry{border-top-color:var(--site-line)}
+html[data-site-theme=night][data-site-page=info] .changelog-badge{background:#d7f1dc;color:#102117}
+html[data-site-theme=night][data-site-page=info] .changelog-list code{background:var(--site-raised);color:#d7f1dc}
+
+.site-theme-toggle {
+ display:inline-flex;align-items:center;justify-content:center;flex:none;
+ width:36px;height:36px;min-height:36px;padding:0;margin:0;
+ border:1px solid var(--site-line,#c9d6bd);border-radius:8px;
+ background:var(--site-surface,#fffef9);color:var(--site-ink,#253b2b);cursor:pointer;
+}
+.site-theme-toggle svg {width:18px;height:18px;display:block}
+.site-theme-toggle:focus-visible {outline:2px solid currentColor;outline-offset:2px}
+html[data-site-page=race] .topbar .site-theme-toggle {
+ color:var(--race-control-ink,#f6f4eb);background:var(--race-control-face,#1c3242);
+ border-color:var(--race-control-line,#587382)
+}
